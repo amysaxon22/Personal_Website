@@ -1,58 +1,166 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const latestPosts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				padding-top: 4em;
+			}
+			.eyebrow {
+				font-family: var(--font-mono);
+				font-size: 0.8em;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--accent);
+				margin: 0 0 1em 0;
+			}
+			h1 {
+				font-size: 2.6em;
+				margin-bottom: 0.6em;
+			}
+			.intro {
+				font-size: 1.05em;
+				max-width: 38em;
+				margin-bottom: 1.8em;
+			}
+			.buttons {
+				display: flex;
+				gap: 0.75em;
+				flex-wrap: wrap;
+				margin-bottom: 4em;
+			}
+			.button {
+				display: inline-block;
+				padding: 0.6em 1.2em;
+				border-radius: 8px;
+				font-size: 0.9em;
+				font-weight: 500;
+				text-decoration: none;
+				border: 1px solid var(--accent);
+				transition: background 0.15s ease, color 0.15s ease;
+			}
+			.button.primary {
+				background: var(--accent);
+				color: #fff;
+			}
+			.button.primary:hover {
+				background: var(--accent-dark);
+				border-color: var(--accent-dark);
+				color: #fff;
+			}
+			.button.secondary {
+				color: var(--accent);
+			}
+			.button.secondary:hover {
+				background: rgb(var(--gray-light));
+			}
+			.section-title {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				padding-bottom: 0.5em;
+				margin-bottom: 0.5em;
+			}
+			.section-title h2 {
+				font-size: 1.3em;
+				margin: 0;
+			}
+			.section-title a {
+				font-size: 0.85em;
+				text-decoration: none;
+			}
+			.post {
+				display: block;
+				padding: 1.2em 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				text-decoration: none;
+			}
+			.post h3 {
+				font-size: 1.25em;
+				margin: 0 0 0.25em 0;
+				transition: color 0.15s ease;
+			}
+			.post:hover h3 {
+				color: var(--accent);
+			}
+			.post p {
+				margin: 0;
+				font-size: 0.9em;
+			}
+			.post .summary {
+				color: rgb(var(--gray-dark));
+				margin-bottom: 0.5em;
+			}
+			.meta {
+				display: flex;
+				align-items: center;
+				gap: 0.75em;
+				font-family: var(--font-mono);
+				font-size: 0.75em !important;
+				color: rgb(var(--gray));
+			}
+			.tag {
+				padding: 0.15em 0.6em;
+				border-radius: 999px;
+				background: rgb(var(--gray-light));
+				color: rgb(var(--black));
+			}
+			@media (max-width: 720px) {
+				main {
+					padding-top: 2em;
+				}
+				h1 {
+					font-size: 2em;
+				}
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
+			<p class="eyebrow">Solutions Engineer</p>
+			<h1>Solutions engineer building bridges between customers and technical products.</h1>
+			<p class="intro">
+				I'm Amy, a solutions engineer at Veoci, where I configure and customize software for
+				emergency management and business continuity teams. I studied computer science at
+				Haverford, and I'm most interested in the space between technical products and the people
+				who use them. This site is where I share what I'm learning and the projects I'm building.
 			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<div class="buttons">
+				<a class="button primary" href="/blog">Read the blog</a>
+				<a class="button secondary" href="/about">About me</a>
+			</div>
+
+			<div class="section-title">
+				<h2>Latest writing</h2>
+				<a href="/blog">All posts &rarr;</a>
+			</div>
+			{
+				latestPosts.map((post) => (
+					<a class="post" href={`/blog/${post.id}/`}>
+						<h3>{post.data.title}</h3>
+						<p class="summary">{post.data.description}</p>
+						<p class="meta">
+							{post.data.category && <span class="tag">{post.data.category}</span>}
+							<FormattedDate date={post.data.pubDate} />
+						</p>
+					</a>
+				))
+			}
 		</main>
 		<Footer />
 	</body>

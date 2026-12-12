@@ -14,6 +14,10 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			// Optional category shown as a tag on posts
+			category: z
+				.enum(['Solutions Engineering', 'Technical', 'Career', 'Side Projects'])
+				.optional(),
 		}),
 });
 
